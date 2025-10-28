@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pink Tax Calculator</title>
+  <style>
+    body {
+      font-family: "Helvetica Neue", sans-serif;
+      background: linear-gradient(135deg, #ffe4ec, #f8f0ff);
+      color: #333;
+      text-align: center;
+      padding: 50px 20px;
+    }
+    h1 {
+      font-size: 2em;
+      color: #d63384;
+      margin-bottom: 10px;
+    }
+    p.desc {
+      color: #555;
+      font-size: 1em;
+      margin-bottom: 30px;
+    }
+    .calculator {
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      display: inline-block;
+      padding: 30px;
+      width: 300px;
+      transition: transform 0.3s;
+    }
+    .calculator:hover {
+      transform: translateY(-3px);
+    }
+    input {
+      width: 80%;
+      padding: 10px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 1em;
+      outline-color: #d63384;
+    }
+    button {
+      background-color: #d63384;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 20px;
+      cursor: pointer;
+      font-size: 1em;
+      margin-top: 10px;
+      transition: background 0.3s;
+    }
+    button:hover {
+      background-color: #b82b6f;
+    }
+    .result {
+      margin-top: 20px;
+      font-size: 1.1em;
+      font-weight: bold;
+    }
+    .footer {
+      margin-top: 50px;
+      color: #888;
+      font-size: 0.9em;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Pink Tax Calculator</h1>
+  <p class="desc">Enter the prices of similar products for women and men to see how much extra you might be paying!</p>
+
+  <div class="calculator">
+    <label>Women's product price ($):</label><br>
+    <input id="female" type="number" step="0.01" placeholder="e.g. 8.99"><br>
+    <label>Men's product price ($):</label><br>
+    <input id="male" type="number" step="0.01" placeholder="e.g. 6.49"><br>
+    <button onclick="calculate()">Calculate Pink Tax</button>
+    <div id="result" class="result"></div>
+  </div>
+
+  <div class="footer">
+    © 2025 STFAPTS
+  </div>
+
+  <script>
+    function calculate() {
+      const f = parseFloat(document.getElementById('female').value);
+      const m = parseFloat(document.getElementById('male').value);
+      const resultDiv = document.getElementById('result');
+
+      if (!f || !m || f <= 0 || m <= 0) {
+        resultDiv.innerHTML = "Please enter valid prices";
+        resultDiv.style.color = "#888";
+        return;
+      }
+
+      const diff = f - m;
+      const perc = (diff / m * 100).toFixed(1);
+
+      if (diff > 0) {
+        resultDiv.innerHTML = `Women's product costs <strong>$${diff.toFixed(2)}</strong> more ( <strong>${perc}%</strong> )`;
+        resultDiv.style.color = "#d63384";
+      } else if (diff < 0) {
+        resultDiv.innerHTML = `Women's product is actually cheaper by $${Math.abs(diff).toFixed(2)}!`;
+        resultDiv.style.color = "#28a745";
+      } else {
+        resultDiv.innerHTML = `Prices are the same, no pink tax detected.`;
+        resultDiv.style.color = "#555";
+      }
+    }
+  </script>
+
+</body>
+</html>
