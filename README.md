@@ -1,0 +1,2 @@
+# STFAPTS
+Pink Tax Calculator
